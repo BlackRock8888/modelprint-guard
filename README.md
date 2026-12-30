@@ -17,6 +17,10 @@ python3 -m unittest discover -s tests -v
 
 Status codes: 0 = local preflight passed (not an authorization to transmit); 2 = blocked or evidence mismatch; 3 = malformed policy/request. JSON output contains no raw prompts, endpoint, credentials, model names or values.
 
+## Open synthetic benchmark
+
+Start with [MP-001: six passengers and four bags](benchmarks/MP-001-synthetic-route.md). It includes the exact prompt, expected JSON and a seven-point scoring rubric. Run the same task across models; compare correctness, latency and token accounting. A correct answer does not authenticate a model.
+
 ## Envelope and trust configuration
 
 The policy file is a **local, independently maintained** configuration with exact HTTPS endpoint strings and explicit accepted model IDs. The example uses a reserved example domain and fictional model; no service is called. Replace it with your approved, verified route and exact model. No wildcard, credentials, query, fragment, encoded path, IP host, or custom port. A host suffix, lookalike domain or alternate route is not automatically acceptable. This script does not resolve DNS, validate TLS certificates or follow URLs.
