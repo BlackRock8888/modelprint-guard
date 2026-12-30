@@ -1,0 +1,14 @@
+# Verification workflow, boundaries and follow-up
+
+## Evidence ladder
+- E0: no model evidence.
+- E1: gateway/model/usage labels match expectations or differ. Labels may be forged; use explicit statuses. Token differences may be framing, provider-added context, tokenizer, routing, input accounting, cache or tooling. No causal claim.
+- E2: actual direct connection to the official configured endpoint with validated TLS and official authenticated request/usage records, verified under the provider's documented procedure. This CLI performs no DNS/TLS/HTTP and cannot issue E2.
+- E3: provider-backed attestation for the specific request: cryptographic validation by a vetted adapter using independently trusted issuer keys/algorithms. No trust roots, receipts, or signatures are bundled. No E3 possible with this prototype.
+- Test quality, latency and likely model behavior separately from provenance. Keep synthetic inputs, independent reference, runs, error rates and cost basis. Never infer fraud from a benchmark, a model's self-description, endpoint registration or billing difference alone.
+
+## Future attestation adapter (design, not implemented)
+Obtain a documented, authorized receipt format from its issuer. Set explicit trust roots and allowed signing algorithms from an independent verified source, not from received receipts. Verify signature and chain/issuer, audience, fresh issued/expiry times, unique nonce/request id and canonical request digest (not raw content in log); reject replay and mismatched requested/served versions, destination, usage or request binding. Specify whether attestation is provider-origin, gateway-signed or hardware-backed; a gateway's signature alone does not authenticate underlying model. If no trusted verification exists, result is UNVERIFIED; fail closed whenever policy requires attestation. Do not send secrets to a receipt validator. For a deployed system, independently validate endpoint TLS, redirect policy, DNS and egress, tenant separation and retention. Hashing prompt text for public reports can leak via guesses; do not publish prompt digests.
+
+## Public channel monitoring
+Record organizational claims, links, dates and observed public distribution channels; distinguish first-party provider directories, public organizational self-description, independent public reputation, and unclear/similarly named entities. Use organizational/role records rather than private owner identities. Keep provenance facts separate from hypotheses; do not conflate ad copy, DNS registrar privacy or wallet routes with provider authorization. Preserve evidence internally, use anonymized synthetic measurements for external discussion. Do not submit credentials to arbitrary endpoints, expose wallet/customer data, probe hidden infrastructure, contact a service, or publish allegations. Any authorized live test must use only synthetic requests and an approved budget and channel, no customer data, no bypass.

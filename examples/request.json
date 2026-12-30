@@ -1,0 +1,1 @@
+{"endpoint":"https://api.example.com/v1/responses","expected_model":"example-model-v1","payload":{"model":"example-model-v1","input":"Synthetic request. What is 2+2?"}}

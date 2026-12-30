@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ModelPrint Guard | How to verify AI and ChatGPT model claims</title>
+<meta name="description" content="What model am I talking to? Learn to check AI model names, API endpoints, token accounting and credential exposure with a free offline open-source tool.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="ModelPrint Guard | How to verify AI and ChatGPT model claims">
+<meta property="og:description" content="What model am I talking to? Learn to check AI model names, API endpoints, token accounting and credential exposure with a free offline open-source tool.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05060a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What model am I talking to?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check the model label in your chat UI or API response, and the application configuration. These are useful claims, not proof of the model that processed a request."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I know the model name?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For an API, record the requested model identifier and the returned model field when one is available. Compare them to the provider's official documentation. A gateway can return a different or misleading identifier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I verify which ChatGPT model I am using?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the model label shown by the official interface, if available. An assistant's answer to “which model are you?” is not an independent verifier. A third-party interface may show a label that does not establish model provenance. ModelPrint Guard does not inspect ChatGPT's internal routing or authenticate the service."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I verify an API model?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Before sending data, check the exact configured HTTPS endpoint and allowed model. Compare request and response metadata, and run authorized, repeatable synthetic tests. Independently verified provider records and, where available, signed request-bound attestations give stronger evidence. This prototype performs only local checks and reports self-reported evidence."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can model behavior, speed or token usage identify a model?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They can reveal differences that deserve investigation. Prompt formatting, system instructions, caches, tools, load and routing can also explain differences. Behavior, latency and counters alone cannot establish model identity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I check for API keys or sensitive data before using AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ModelPrint Guard scans the local JSON request for select credential patterns before transmission. Optional strict mode adds an entropy check. It does not detect all secrets or personal data and does not control the HTTP transport."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is ModelPrint Guard a model detector or an attestation service?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It gives local policy checks and evidence labels, not proof of remote model execution. Cryptographic verification is a proposed extension. Unknown evidence is not marked verified."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the tool send my data anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The default CLI runs offline and uses only Python's standard library. The example inputs are fictional. The host application is responsible for actual network enforcement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it with any AI model?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is provider-agnostic at the local validation layer. You configure exact endpoints and acceptable model IDs yourself. Provider-specific attestation, live transport enforcement and full data-loss prevention are not implemented."
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#05060a;color:#f5f6f8}
+main{max-width:760px;margin:0 auto;padding:clamp(24px,6vw,76px);line-height:1.65}
+a{color:#75eaff}h1{font-size:clamp(2rem,7vw,3.8rem);line-height:1.1;letter-spacing:-.04em}
+h2{margin-top:2.5rem}h3{margin:0;color:#f5f6f8}
+section{background:#0e1119;border:1px solid #ffffff1f;border-radius:12px;margin:1rem 0;padding:1.2rem 1.4rem}
+section p{margin:.45rem 0 0;color:#b7bec9}.brand{color:#75eaff;letter-spacing:.18em;font-weight:700}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0e1119;border:1px solid #ffffff1f;padding:1rem;border-radius:12px}
+</style>
+</head>
+<body>
+<main>
+<p class="brand">AINQUEST · OPEN SOURCE</p>
+<h1>What model am I talking to?</h1>
+<p>ModelPrint Guard helps you check the model claim, configured endpoint, token accounting and possible credential exposure before trusting an AI integration. The prototype runs locally and offline. It does not authenticate remote model execution.</p>
+<h2>Try the local prototype</h2>
+<p>From the downloaded project folder, run:</p>
+<pre><code>python3 scripts/preflight.py --policy examples/policy.json &lt; examples/request.json</code></pre>
+<p>Use synthetic inputs first. This utility is not a production DLP system or cryptographic attestation service.</p>
+<h2>Model verification FAQ</h2>
+<section><h3>What model am I talking to?</h3><p>Check the model label in your chat UI or API response, and the application configuration. These are useful claims, not proof of the model that processed a request.</p></section>
+<section><h3>How do I know the model name?</h3><p>For an API, record the requested model identifier and the returned model field when one is available. Compare them to the provider&#x27;s official documentation. A gateway can return a different or misleading identifier.</p></section>
+<section><h3>How can I verify which ChatGPT model I am using?</h3><p>Use the model label shown by the official interface, if available. An assistant&#x27;s answer to “which model are you?” is not an independent verifier. A third-party interface may show a label that does not establish model provenance. ModelPrint Guard does not inspect ChatGPT&#x27;s internal routing or authenticate the service.</p></section>
+<section><h3>How can I verify an API model?</h3><p>Before sending data, check the exact configured HTTPS endpoint and allowed model. Compare request and response metadata, and run authorized, repeatable synthetic tests. Independently verified provider records and, where available, signed request-bound attestations give stronger evidence. This prototype performs only local checks and reports self-reported evidence.</p></section>
+<section><h3>Can model behavior, speed or token usage identify a model?</h3><p>They can reveal differences that deserve investigation. Prompt formatting, system instructions, caches, tools, load and routing can also explain differences. Behavior, latency and counters alone cannot establish model identity.</p></section>
+<section><h3>Can I check for API keys or sensitive data before using AI?</h3><p>ModelPrint Guard scans the local JSON request for select credential patterns before transmission. Optional strict mode adds an entropy check. It does not detect all secrets or personal data and does not control the HTTP transport.</p></section>
+<section><h3>Is ModelPrint Guard a model detector or an attestation service?</h3><p>No. It gives local policy checks and evidence labels, not proof of remote model execution. Cryptographic verification is a proposed extension. Unknown evidence is not marked verified.</p></section>
+<section><h3>Does the tool send my data anywhere?</h3><p>No. The default CLI runs offline and uses only Python&#x27;s standard library. The example inputs are fictional. The host application is responsible for actual network enforcement.</p></section>
+<section><h3>Can I use it with any AI model?</h3><p>It is provider-agnostic at the local validation layer. You configure exact endpoints and acceptable model IDs yourself. Provider-specific attestation, live transport enforcement and full data-loss prevention are not implemented.</p></section>
+<h2>Technical resources</h2>
+<p><a href="https://platform.openai.com/docs/">OpenAI API documentation</a> · See README.md and references/verification.md in the project repository for the quick start and design.</p>
+</main>
+</body>
+</html>
