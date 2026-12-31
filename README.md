@@ -1,6 +1,6 @@
-# ModelPrint Guard — verify AI model claims before you trust an API
+# AINQUEST ModelPrint Guard — verify AI model claims before you trust an API
 
-**What model am I talking to?** If your app uses an AI gateway, the name printed in the answer is not enough. ModelPrint Guard is an open-source, offline Python tool and agent skill from AINQUEST for checking the intended endpoint, model label, possible credential exposure and reported token usage.
+**What model am I talking to?** If your app uses an AI gateway, the name printed in the answer is not enough. AINQUEST ModelPrint Guard is an open-source, offline Python tool and agent skill for checking the intended endpoint, model label, possible credential exposure and reported token usage.
 
 It gives you a local allow/block decision and sanitized evidence labels. It does **not** authenticate actual remote model execution. No network calls, telemetry, third-party dependencies or automatic transmission. Requires Python 3.9+. This is an early v0.1.0 prototype, not a certified security control.
 
